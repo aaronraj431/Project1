@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Little Steps Pre School | Parent & Staff Connect</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,85 +15,106 @@
       --royal-purple: #581C87;
       --pale-sky: #EFF6FF;
     }
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #F4F6FB;
+      background: radial-gradient(circle at top right, #EEF2FF 0%, #F8FAFC 45%, #FEFCE8 100%);
       color: #1E293B;
     }
     h1, h2, h3, .font-display {
       font-family: 'Fredoka', sans-serif;
     }
     .hero-gradient {
-      background: linear-gradient(135deg, #1E3A8A 0%, #312E81 55%, #581C87 100%);
+      background: linear-gradient(135deg, #172554 0%, #1E3A8A 48%, #581C87 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px -8px rgba(30, 58, 138, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+    }
+    .pop-animate {
+      animation: popScale 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes popScale {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
   </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen antialiased selection:bg-[#FACC15] selection:text-[#1E3A8A]">
 
-  <!-- ==================== 1. ATTRACTIVE LOGIN PORTAL ==================== -->
-  <div id="auth-screen" class="min-h-screen hero-gradient flex flex-col justify-center px-4 py-8">
-    <div class="max-w-md w-full mx-auto space-y-5">
+  <!-- ==================== 1. MODERN LOGIN PORTAL ==================== -->
+  <div id="auth-screen" class="min-h-screen hero-gradient relative overflow-hidden flex flex-col justify-center px-4 py-8">
+    <div class="pointer-events-none absolute -top-20 -left-20 w-64 h-64 rounded-full bg-[#FACC15]/15 blur-2xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-16 w-72 h-72 rounded-full bg-purple-400/20 blur-2xl"></div>
+
+    <div class="max-w-md w-full mx-auto space-y-6 relative z-10">
 
       <!-- School Brand Header -->
-      <div class="text-center text-white space-y-2">
-        <div class="w-20 h-20 mx-auto rounded-3xl bg-[#FACC15] p-1 shadow-lg flex items-center justify-center">
+      <div class="text-center text-white space-y-2.5">
+        <div class="w-24 h-24 mx-auto rounded-[28px] bg-gradient-to-tr from-[#FACC15] to-amber-300 p-1.5 shadow-xl shadow-black/25 flex items-center justify-center rotate-2 hover:rotate-0 transition">
           <img
             src="logo.png"
             alt="Little Steps Pre School"
             onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 rx=%2220%22 fill=%22%231E3A8A%22/><text x=%2240%22 y=%2234%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2213%22 fill=%22%23FACC15%22>LITTLE</text><text x=%2240%22 y=%2249%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2213%22 fill=%22%23FFFFFF%22>STEPS</text><text x=%2240%22 y=%2266%22 text-anchor=%22middle%22 font-size=%2214%22>👣✨</text></svg>';"
-            class="w-full h-full rounded-2xl object-cover bg-white"
+            class="w-full h-full rounded-[22px] object-cover bg-white"
           />
         </div>
-        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-[#FACC15] text-[11px] font-bold tracking-wider uppercase">
-          Little Steps Pre School • Pattanam
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 border border-white/20 text-[#FACC15] text-[11px] font-bold tracking-wider uppercase backdrop-blur-xs">
+          ✨ Little Steps Pre School • Pattanam
         </span>
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Little Steps Pre School</h1>
-        <p class="text-xs text-blue-100">Parent, Teacher, Center Head, Accounts & Admin Portal</p>
+        <h1 class="text-3xl font-bold tracking-tight drop-shadow-xs">Little Steps Pre School</h1>
+        <p class="text-xs text-blue-100/90 font-medium">Parent, Teacher, Center Head, Accounts & Admin Connect</p>
       </div>
 
       <!-- Login Card -->
-      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-2xl border border-white/40 space-y-4">
+      <div class="bg-white/95 backdrop-blur-md rounded-[32px] p-6 sm:p-7 shadow-2xl shadow-indigo-950/40 border border-white space-y-5">
         <!-- Switch Tabs: Parent vs Staff -->
-        <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-100 text-xs font-bold">
-          <button id="tab-parent-btn" onclick="switchLoginTab('parent')" class="py-2.5 rounded-xl bg-[#1E3A8A] text-white shadow-xs transition">
+        <div class="grid grid-cols-2 p-1.5 rounded-2xl bg-slate-100/90 text-xs font-extrabold">
+          <button id="tab-parent-btn" onclick="switchLoginTab('parent')" class="py-3 rounded-xl bg-gradient-to-r from-[#1E3A8A] to-[#312E81] text-white shadow-md transition-all">
             👨‍👩‍👧 Parent Login
           </button>
-          <button id="tab-staff-btn" onclick="switchLoginTab('staff')" class="py-2.5 rounded-xl text-slate-600 transition">
+          <button id="tab-staff-btn" onclick="switchLoginTab('staff')" class="py-3 rounded-xl text-slate-600 hover:text-slate-900 transition-all">
             🏫 Staff / Admin
           </button>
         </div>
 
         <!-- PARENT LOGIN FORM -->
-        <form id="parent-login-form" onsubmit="handleParentLogin(event)" class="space-y-3.5 text-xs">
-          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900">
-            <p class="font-bold">Parent & Student Access</p>
-            <p class="text-[11px] mt-0.5">Enter the Student Login ID & Password provided by School Admin.</p>
+        <form id="parent-login-form" autocomplete="off" onsubmit="handleParentLogin(event)" class="space-y-4 text-xs">
+          <div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 to-yellow-50 border border-amber-200/80 text-amber-950 flex items-start gap-2.5">
+            <span class="text-lg leading-none">🎒</span>
+            <div>
+              <p class="font-bold text-xs">Parent & Student Access</p>
+              <p class="text-[11px] text-amber-800 mt-0.5">Enter the Student Login ID & Password provided by School Admin.</p>
+            </div>
           </div>
 
           <div>
-            <label class="block font-bold text-slate-700 mb-1">Student Login ID</label>
-            <input id="p-login-id" type="text" required placeholder="e.g. ls101" class="w-full px-3.5 py-3 rounded-2xl border border-slate-200 focus:border-[#1E3A8A] focus:outline-none font-semibold" />
+            <label class="block font-bold text-slate-700 mb-1.5">Student Login ID</label>
+            <input id="p-login-id" type="text" autocomplete="off" required placeholder="e.g. ls101" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200/80 bg-slate-50/60 focus:bg-white focus:border-[#1E3A8A] focus:outline-none font-bold text-sm transition" />
           </div>
 
           <div>
-            <label class="block font-bold text-slate-700 mb-1">Password</label>
-            <input id="p-login-pass" type="password" required placeholder="Enter student password" class="w-full px-3.5 py-3 rounded-2xl border border-slate-200 focus:border-[#1E3A8A] focus:outline-none font-semibold" />
+            <label class="block font-bold text-slate-700 mb-1.5">Password</label>
+            <input id="p-login-pass" type="password" autocomplete="new-password" required placeholder="Enter student password" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200/80 bg-slate-50/60 focus:bg-white focus:border-[#1E3A8A] focus:outline-none font-bold text-sm transition" />
           </div>
 
-          <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#FACC15] hover:bg-yellow-300 text-[#1E3A8A] font-extrabold text-sm shadow-sm transition">
+          <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-[#FACC15] to-amber-400 hover:from-yellow-300 hover:to-amber-300 text-[#1E3A8A] font-extrabold text-sm shadow-lg shadow-amber-400/30 active:scale-[0.99] transition">
             Login to Child Portal →
           </button>
 
-          <p class="text-[11px] text-center text-slate-400">
-            Demo Student ID: <strong class="text-slate-600">ls101</strong> | Password: <strong class="text-slate-600">1234</strong>
+          <p class="text-[11px] text-center text-slate-400 pt-1">
+            Demo Student ID: <strong class="text-slate-700">ls101</strong> | Password: <strong class="text-slate-700">1234</strong>
           </p>
         </form>
 
         <!-- STAFF / ADMIN LOGIN FORM -->
-        <form id="staff-login-form" onsubmit="handleStaffLogin(event)" class="hidden space-y-3.5 text-xs">
+        <form id="staff-login-form" autocomplete="off" onsubmit="handleStaffLogin(event)" class="hidden space-y-4 text-xs">
           <div>
-            <label class="block font-bold text-slate-700 mb-1">Select Credential Role</label>
-            <select id="s-login-role" class="w-full px-3.5 py-3 rounded-2xl border border-slate-200 bg-slate-50 font-bold text-slate-800 focus:border-[#1E3A8A] focus:outline-none">
+            <label class="block font-bold text-slate-700 mb-1.5">Select Credential Role</label>
+            <select id="s-login-role" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200/80 bg-slate-50 font-bold text-slate-800 text-xs focus:border-[#1E3A8A] focus:outline-none">
               <option value="teacher">👩‍🏫 Teacher Login (Homework & Messages)</option>
               <option value="CENTER HEAD">🏛️ Center Head Login (Circulars & Notices)</option>
               <option value="Accounts Team">💳 Accounts Login (Fees & Receipts)</option>
@@ -102,38 +123,38 @@
           </div>
 
           <div>
-            <label class="block font-bold text-slate-700 mb-1">Staff / Admin Password</label>
-            <input id="s-login-pass" type="password" required placeholder="Enter role password" class="w-full px-3.5 py-3 rounded-2xl border border-slate-200 focus:border-[#1E3A8A] focus:outline-none font-bold tracking-widest" />
+            <label class="block font-bold text-slate-700 mb-1.5">Staff / Admin Password</label>
+            <input id="s-login-pass" type="password" autocomplete="new-password" required placeholder="Enter role password" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200/80 bg-slate-50/60 focus:bg-white focus:border-[#1E3A8A] focus:outline-none font-bold text-sm tracking-widest transition" />
           </div>
 
-          <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#1E3A8A] hover:bg-blue-900 text-white font-extrabold text-sm shadow-sm transition">
+          <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-[#1E3A8A] to-[#581C87] hover:opacity-95 text-white font-extrabold text-sm shadow-lg shadow-blue-900/30 active:scale-[0.99] transition">
             Unlock Staff Dashboard →
           </button>
         </form>
       </div>
 
-      <p class="text-center text-[11px] text-blue-200">
+      <p class="text-center text-[11px] text-blue-200/80 font-medium">
         Little Steps Pre School • Pattanam, Coimbatore
       </p>
     </div>
   </div>
 
   <!-- ==================== 2. MAIN APPLICATION SHELL ==================== -->
-  <div id="app-shell" class="hidden pb-24">
+  <div id="app-shell" class="hidden pb-28">
 
     <!-- Top App Bar -->
-    <header class="sticky top-0 z-40 hero-gradient text-white shadow-md">
-      <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <button id="back-to-home" onclick="navigateTo('home')" class="hidden w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold shrink-0">
+    <header class="sticky top-0 z-40 hero-gradient text-white shadow-lg shadow-blue-950/20 rounded-b-[26px]">
+      <div class="max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="back-to-home" onclick="navigateTo('home')" class="hidden w-9 h-9 rounded-2xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold shrink-0 transition">
             ←
           </button>
-          <div class="w-10 h-10 rounded-2xl bg-[#FACC15] text-[#1E3A8A] font-display font-bold text-[10px] flex flex-col items-center justify-center shrink-0 shadow-xs leading-tight">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#FACC15] to-amber-300 text-[#1E3A8A] font-display font-bold text-[10px] flex flex-col items-center justify-center shrink-0 shadow-md leading-tight">
             <span>LITTLE</span>
             <span>STEPS</span>
           </div>
           <div class="truncate">
-            <h1 id="topbar-title" class="text-sm sm:text-base font-bold leading-tight truncate">
+            <h1 id="topbar-title" class="text-base font-bold leading-tight truncate">
               Little Steps Pre School
             </h1>
             <p id="user-session-badge" class="text-[11px] text-[#FACC15] font-semibold truncate">
@@ -143,88 +164,97 @@
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="sync-btn" onclick="syncFromCloud()" title="Refresh Data" class="px-2.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-[11px] font-bold">
+          <button id="sync-btn" onclick="syncFromCloud()" title="Refresh Data" class="px-3 py-2 rounded-2xl bg-white/15 hover:bg-white/25 text-[11px] font-bold backdrop-blur-xs transition">
             🔄 Sync
           </button>
-          <button onclick="logoutUser()" class="px-3 py-1.5 rounded-full bg-[#FACC15] text-[#1E3A8A] text-[11px] font-extrabold">
+          <button onclick="confirmLogout()" class="px-3.5 py-2 rounded-2xl bg-[#FACC15] hover:bg-yellow-300 text-[#1E3A8A] text-[11px] font-extrabold shadow-xs transition">
             Logout
           </button>
         </div>
       </div>
     </header>
 
-    <main class="max-w-2xl mx-auto px-3.5 pt-4 space-y-5">
+    <main class="max-w-2xl mx-auto px-4 pt-5 space-y-5">
 
       <!-- ==================== HOME SCREEN ==================== -->
       <section id="screen-home" class="space-y-5">
 
         <!-- Role Banner Card -->
-        <div id="role-welcome-card" class="rounded-3xl p-4 sm:p-5 bg-white border border-slate-200 shadow-2xs flex items-center justify-between gap-3">
-          <div>
-            <span id="role-pill" class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1E3A8A] text-[10px] font-extrabold uppercase">PARENT PORTAL</span>
-            <h2 id="welcome-heading" class="text-lg font-bold text-slate-900 mt-1">Hello!</h2>
-            <p id="welcome-sub" class="text-xs text-slate-500 mt-0.5">Little Steps Pre School • Connect Portal</p>
+        <div id="role-welcome-card" class="rounded-[28px] p-5 bg-gradient-to-r from-white via-blue-50/40 to-amber-50/50 border border-white glass-card flex items-center justify-between gap-3">
+          <div class="space-y-1">
+            <span id="role-pill" class="inline-block px-3 py-1 rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A] text-[10px] font-extrabold tracking-wide uppercase">PARENT PORTAL</span>
+            <h2 id="welcome-heading" class="text-xl font-bold text-slate-900">Hello!</h2>
+            <p id="welcome-sub" class="text-xs text-slate-500 font-medium">Little Steps Pre School • Connect Portal</p>
           </div>
-          <div id="role-primary-cta"></div>
+          <div id="role-primary-cta" class="shrink-0"></div>
         </div>
 
         <!-- Quick Actions Grid -->
-        <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs">
-          <h2 class="text-sm font-bold text-slate-800 mb-3.5">Quick Actions</h2>
-          <div class="grid grid-cols-4 gap-y-4 gap-x-2 text-center">
-            <button onclick="navigateTo('diary')" class="flex flex-col items-center gap-1.5 group">
-              <span class="w-12 h-12 rounded-2xl bg-rose-500 text-white flex items-center justify-center text-xl shadow-xs group-active:scale-95 transition">📓</span>
-              <span class="text-[11px] font-semibold text-slate-700 leading-tight">Homework</span>
+        <div class="glass-card rounded-[28px] p-5 border border-white">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-sm font-extrabold text-slate-800 tracking-tight">Quick Actions</h2>
+            <span class="text-[11px] font-semibold text-slate-400">Tap to open</span>
+          </div>
+          <div class="grid grid-cols-4 gap-y-4 gap-x-2.5 text-center">
+            <button onclick="navigateTo('diary')" class="flex flex-col items-center gap-2 group">
+              <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center text-xl shadow-md shadow-rose-500/25 group-active:scale-90 transition">📓</span>
+              <span class="text-[11px] font-bold text-slate-700 leading-tight">Homework</span>
             </button>
-            <button onclick="navigateTo('messages')" class="flex flex-col items-center gap-1.5 group">
-              <span class="w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center text-xl shadow-xs group-active:scale-95 transition">✉️</span>
-              <span class="text-[11px] font-semibold text-slate-700 leading-tight">Messages</span>
+            <button onclick="navigateTo('messages')" class="flex flex-col items-center gap-2 group">
+              <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 text-white flex items-center justify-center text-xl shadow-md shadow-orange-500/25 group-active:scale-90 transition">✉️</span>
+              <span class="text-[11px] font-bold text-slate-700 leading-tight">Messages</span>
             </button>
-            <button id="qa-admin-btn" onclick="navigateTo('admin')" class="hidden flex flex-col items-center gap-1.5 group">
-              <span class="w-12 h-12 rounded-2xl bg-purple-700 text-white flex items-center justify-center text-xl shadow-xs group-active:scale-95 transition">👨‍🎓</span>
-              <span class="text-[11px] font-semibold text-slate-700 leading-tight">Students</span>
+            <button id="qa-admin-btn" onclick="navigateTo('admin')" class="hidden flex flex-col items-center gap-2 group">
+              <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-700 to-indigo-800 text-white flex items-center justify-center text-xl shadow-md shadow-purple-700/25 group-active:scale-90 transition">👨‍🎓</span>
+              <span class="text-[11px] font-bold text-slate-700 leading-tight">Students</span>
             </button>
-            <button id="qa-teacher-btn" onclick="navigateTo('teacher_panel')" class="hidden flex flex-col items-center gap-1.5 group">
-              <span class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-xl shadow-xs group-active:scale-95 transition">✍️</span>
-              <span class="text-[11px] font-semibold text-slate-700 leading-tight">Post HW</span>
+            <button id="qa-teacher-btn" onclick="navigateTo('teacher_panel')" class="hidden flex flex-col items-center gap-2 group">
+              <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-xl shadow-md shadow-emerald-600/25 group-active:scale-90 transition">✍️</span>
+              <span class="text-[11px] font-bold text-slate-700 leading-tight">Post HW</span>
             </button>
-            <button id="qa-office-btn" onclick="navigateTo('office_panel')" class="hidden flex flex-col items-center gap-1.5 group">
-              <span class="w-12 h-12 rounded-2xl bg-[#1E3A8A] text-white flex items-center justify-center text-xl shadow-xs group-active:scale-95 transition">📢</span>
-              <span class="text-[11px] font-semibold text-slate-700 leading-tight">Post Notice</span>
+            <button id="qa-office-btn" onclick="navigateTo('office_panel')" class="hidden flex flex-col items-center gap-2 group">
+              <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#1E3A8A] to-blue-600 text-white flex items-center justify-center text-xl shadow-md shadow-blue-800/25 group-active:scale-90 transition">📢</span>
+              <span class="text-[11px] font-bold text-slate-700 leading-tight">Post Notice</span>
             </button>
-            <button onclick="openLeaveModal()" class="flex flex-col items-center gap-1.5 group">
-              <span class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl shadow-xs group-active:scale-95 transition">✈️</span>
-              <span class="text-[11px] font-semibold text-slate-700 leading-tight">Leave Note</span>
+            <button onclick="openLeaveModal()" class="flex flex-col items-center gap-2 group">
+              <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center text-xl shadow-md shadow-indigo-500/25 group-active:scale-90 transition">✈️</span>
+              <span class="text-[11px] font-bold text-slate-700 leading-tight">Leave Note</span>
             </button>
-            <button onclick="navigateTo('calendar')" class="flex flex-col items-center gap-1.5 group">
-              <span class="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-xl shadow-xs group-active:scale-95 transition">📅</span>
-              <span class="text-[11px] font-semibold text-slate-700 leading-tight">Calendar</span>
+            <button onclick="navigateTo('calendar')" class="flex flex-col items-center gap-2 group">
+              <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white flex items-center justify-center text-xl shadow-md shadow-teal-500/25 group-active:scale-90 transition">📅</span>
+              <span class="text-[11px] font-bold text-slate-700 leading-tight">Calendar</span>
             </button>
-            <button onclick="navigateTo('fees')" class="flex flex-col items-center gap-1.5 group">
-              <span class="w-12 h-12 rounded-2xl bg-cyan-600 text-white flex items-center justify-center text-xl shadow-xs group-active:scale-95 transition">💳</span>
-              <span class="text-[11px] font-semibold text-slate-700 leading-tight">Fees</span>
+            <button onclick="navigateTo('fees')" class="flex flex-col items-center gap-2 group">
+              <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-sky-600 text-white flex items-center justify-center text-xl shadow-md shadow-cyan-500/25 group-active:scale-90 transition">💳</span>
+              <span class="text-[11px] font-bold text-slate-700 leading-tight">Fees</span>
             </button>
-            <button onclick="navigateTo('albums')" class="flex flex-col items-center gap-1.5 group">
-              <span class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl shadow-xs group-active:scale-95 transition">🖼️</span>
-              <span class="text-[11px] font-semibold text-slate-700 leading-tight">Activities</span>
+            <button onclick="navigateTo('albums')" class="flex flex-col items-center gap-2 group">
+              <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-500 text-[#1E3A8A] flex items-center justify-center text-xl shadow-md shadow-amber-400/30 group-active:scale-90 transition">🖼️</span>
+              <span class="text-[11px] font-bold text-slate-700 leading-tight">Activities</span>
             </button>
           </div>
         </div>
 
         <!-- Today's Homework Preview -->
-        <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3">
+        <div class="glass-card rounded-[28px] p-5 border border-white space-y-3.5">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold text-slate-800">Latest Homework & Diary</h2>
-            <button onclick="navigateTo('diary')" class="text-xs font-bold text-[#1E3A8A]">Open Calendar &gt;</button>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              <h2 class="text-sm font-extrabold text-slate-800">Latest Homework & Diary</h2>
+            </div>
+            <button onclick="navigateTo('diary')" class="px-3 py-1 rounded-full bg-blue-50 text-xs font-extrabold text-[#1E3A8A] hover:bg-blue-100 transition">Open All →</button>
           </div>
-          <div id="home-homework-preview"></div>
+          <div id="home-homework-preview" class="space-y-2.5"></div>
         </div>
 
         <!-- Messages Preview -->
-        <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3">
+        <div class="glass-card rounded-[28px] p-5 border border-white space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold text-slate-800">School Messages & Circulars</h2>
-            <button onclick="navigateTo('messages')" class="text-xs font-bold text-[#1E3A8A]">View All &gt;</button>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <h2 class="text-sm font-extrabold text-slate-800">School Messages & Circulars</h2>
+            </div>
+            <button onclick="navigateTo('messages')" class="px-3 py-1 rounded-full bg-blue-50 text-xs font-extrabold text-[#1E3A8A] hover:bg-blue-100 transition">View All →</button>
           </div>
           <div id="home-messages-preview" class="divide-y divide-slate-100"></div>
         </div>
@@ -233,25 +263,28 @@
 
       <!-- ==================== DIARY / HOMEWORK SCREEN ==================== -->
       <section id="screen-diary" class="hidden space-y-4">
-        <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-2xs space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="glass-card rounded-[28px] p-5 border border-white space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-slate-100">
             <div>
-              <h2 class="text-base font-bold text-slate-900">Daily Homework & Classwork</h2>
-              <p class="text-[11px] text-slate-500">Select a date to view assigned work</p>
+              <h2 class="text-lg font-bold text-[#1E3A8A]">Daily Homework & Classwork</h2>
+              <p class="text-xs text-slate-500">Filter by date or view all posted homework</p>
             </div>
-            <input id="diary-date-picker" type="date" onchange="renderDiaryByDate(this.value)" class="px-3 py-2 rounded-2xl border border-slate-300 text-xs font-bold text-[#1E3A8A] bg-blue-50/50" />
+            <div class="flex items-center gap-2">
+              <input id="diary-date-picker" type="date" onchange="renderDiaryByDate(this.value)" class="px-3.5 py-2 rounded-2xl border-2 border-blue-200 text-xs font-extrabold text-[#1E3A8A] bg-blue-50/60 focus:outline-none" />
+              <button onclick="renderAllHomework()" class="px-3 py-2 rounded-2xl bg-[#FACC15] text-[#1E3A8A] text-xs font-extrabold">All</button>
+            </div>
           </div>
 
-          <div id="diary-content" class="space-y-3 pt-1"></div>
+          <div id="diary-content" class="space-y-3.5"></div>
         </div>
       </section>
 
       <!-- ==================== MESSAGES SCREEN ==================== -->
       <section id="screen-messages" class="hidden space-y-3">
-        <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-2xs space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-base font-bold text-slate-900">Messages & Announcements</h2>
-            <button id="msg-compose-btn" onclick="openComposerForCurrentRole()" class="px-3.5 py-1.5 rounded-full bg-[#FACC15] text-[#1E3A8A] text-xs font-extrabold">
+        <div class="glass-card rounded-[28px] p-5 border border-white space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <h2 class="text-lg font-bold text-[#1E3A8A]">Messages & Announcements</h2>
+            <button id="msg-compose-btn" onclick="openComposerForCurrentRole()" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-[#FACC15] to-amber-300 text-[#1E3A8A] text-xs font-extrabold shadow-xs">
               + New Message
             </button>
           </div>
@@ -261,21 +294,20 @@
 
       <!-- ==================== TEACHER PANEL (HOMEWORK + MESSAGES) ==================== -->
       <section id="screen-teacher_panel" class="hidden space-y-4">
-        <!-- Post Homework Card -->
-        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-2xs space-y-3">
+        <div class="glass-card rounded-[28px] p-5 border border-white space-y-3.5">
           <div class="flex items-center justify-between">
             <h2 class="text-base font-bold text-[#1E3A8A]">✍️ Assign Daily Homework</h2>
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Teacher Access</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">Teacher Access</span>
           </div>
           <form onsubmit="saveTeacherHomework(event)" class="space-y-3 text-xs">
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block font-bold text-slate-700 mb-1">Select Date</label>
-                <input id="t-hw-date" type="date" required class="w-full px-3 py-2.5 rounded-2xl border border-slate-200 font-bold" />
+                <input id="t-hw-date" type="date" required class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 font-bold" />
               </div>
               <div>
                 <label class="block font-bold text-slate-700 mb-1">Class / Standard</label>
-                <select id="t-hw-std" class="w-full px-3 py-2.5 rounded-2xl border border-slate-200 font-bold bg-slate-50">
+                <select id="t-hw-std" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 font-bold bg-slate-50">
                   <option value="ALL">All Classes</option>
                   <option value="Playgroup">Playgroup</option>
                   <option value="Pre-KG">Pre-KG</option>
@@ -287,39 +319,38 @@
 
             <div>
               <label class="block font-bold text-slate-700 mb-1">Today's Classwork Activity</label>
-              <textarea id="t-cw-note" rows="2" required placeholder="e.g. Rhymes practice, Silambam warm-up, phonics..." class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200"></textarea>
+              <textarea id="t-cw-note" rows="2" required placeholder="e.g. Rhymes practice, Silambam warm-up, phonics..." class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200"></textarea>
             </div>
 
             <div>
               <label class="block font-bold text-slate-700 mb-1">Homework Subject</label>
-              <input id="t-hw-sub" type="text" required placeholder="e.g. English Literacy / Tamil / Numeracy" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200" />
+              <input id="t-hw-sub" type="text" required placeholder="e.g. English Literacy / Tamil / Numeracy" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200" />
             </div>
 
             <div>
               <label class="block font-bold text-slate-700 mb-1">Homework Details (Visible to Parents)</label>
-              <textarea id="t-hw-desc" rows="3" required placeholder="Write clear homework instructions for parents..." class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200"></textarea>
+              <textarea id="t-hw-desc" rows="3" required placeholder="Write clear homework instructions for parents..." class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200"></textarea>
             </div>
 
-            <button type="submit" class="w-full py-3 rounded-2xl bg-[#FACC15] text-[#1E3A8A] font-extrabold text-sm shadow-xs">
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#FACC15] to-amber-300 text-[#1E3A8A] font-extrabold text-sm shadow-md shadow-amber-300/30">
               Publish Homework to Parents ✓
             </button>
           </form>
         </div>
 
-        <!-- Teacher Send Message Card -->
-        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-2xs space-y-3">
+        <div class="glass-card rounded-[28px] p-5 border border-white space-y-3">
           <h2 class="text-base font-bold text-slate-900">✉️ Send Class Message to Parents</h2>
           <form onsubmit="saveRoleMessage(event, 'Teacher')" class="space-y-3 text-xs">
-            <select id="t-msg-std" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200 font-bold bg-slate-50">
+            <select id="t-msg-std" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 font-bold bg-slate-50">
               <option value="ALL">Send to: All Parents</option>
               <option value="Playgroup">Playgroup Parents</option>
               <option value="Pre-KG">Pre-KG Parents</option>
               <option value="LKG">LKG Parents</option>
               <option value="UKG">UKG Parents</option>
             </select>
-            <input id="t-msg-title" type="text" required placeholder="Message Subject (e.g. Bring Colour Pencils Tomorrow)" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200" />
-            <textarea id="t-msg-body" rows="2" required placeholder="Type message for parents..." class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200"></textarea>
-            <button type="submit" class="w-full py-3 rounded-2xl bg-[#1E3A8A] text-white font-bold">
+            <input id="t-msg-title" type="text" required placeholder="Message Subject (e.g. Bring Colour Pencils Tomorrow)" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200" />
+            <textarea id="t-msg-body" rows="2" required placeholder="Type message for parents..." class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200"></textarea>
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#1E3A8A] text-white font-bold shadow-md">
               Send Message
             </button>
           </form>
@@ -328,23 +359,23 @@
 
       <!-- ==================== CENTER HEAD / ACCOUNTS PANEL ==================== -->
       <section id="screen-office_panel" class="hidden space-y-4">
-        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-2xs space-y-3">
+        <div class="glass-card rounded-[28px] p-5 border border-white space-y-3">
           <div class="flex items-center justify-between">
             <h2 id="office-panel-title" class="text-base font-bold text-[#1E3A8A]">📢 Post Official Circular / Fee Update</h2>
-            <span id="office-role-tag" class="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1E3A8A] text-[10px] font-bold">STAFF</span>
+            <span id="office-role-tag" class="px-3 py-1 rounded-full bg-blue-50 text-[#1E3A8A] text-[10px] font-extrabold">STAFF</span>
           </div>
           <form onsubmit="saveOfficeNotice(event)" class="space-y-3 text-xs">
-            <select id="o-target-std" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200 font-bold bg-slate-50">
+            <select id="o-target-std" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 font-bold bg-slate-50">
               <option value="ALL">Target: All Students & Parents</option>
               <option value="Playgroup">Playgroup</option>
               <option value="Pre-KG">Pre-KG</option>
               <option value="LKG">LKG</option>
               <option value="UKG">UKG</option>
             </select>
-            <input id="o-title" type="text" required placeholder="Title (e.g. Term Fee Reminder / Annual Day Circular)" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200" />
-            <textarea id="o-body" rows="3" required placeholder="Enter notice, circular, or payment receipt details..." class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200"></textarea>
-            <input id="o-link" type="url" placeholder="Optional Attachment Link (Google Drive PDF / Receipt)" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200" />
-            <button type="submit" class="w-full py-3 rounded-2xl bg-[#1E3A8A] text-white font-extrabold text-sm">
+            <input id="o-title" type="text" required placeholder="Title (e.g. Term Fee Reminder / Annual Day Circular)" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200" />
+            <textarea id="o-body" rows="3" required placeholder="Enter notice, circular, or payment receipt details..." class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200"></textarea>
+            <input id="o-link" type="url" placeholder="Optional Attachment Link (Google Drive PDF / Receipt)" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200" />
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#1E3A8A] text-white font-extrabold text-sm shadow-md">
               Publish Notice
             </button>
           </form>
@@ -353,22 +384,21 @@
 
       <!-- ==================== ADMIN PANEL (ADD STUDENTS & DEFINE PASSWORDS) ==================== -->
       <section id="screen-admin" class="hidden space-y-4">
-        <!-- Add Student Form -->
-        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-2xs space-y-3">
+        <div class="glass-card rounded-[28px] p-5 border border-white space-y-3">
           <div class="flex items-center justify-between">
             <h2 class="text-base font-bold text-[#581C87]">🔐 Admin: Register Student & Login</h2>
-            <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-[#581C87] text-[10px] font-bold">ADMIN (1995)</span>
+            <span class="px-3 py-1 rounded-full bg-purple-100 text-[#581C87] text-[10px] font-extrabold">ADMIN</span>
           </div>
 
           <form onsubmit="addStudentRecord(event)" class="space-y-3 text-xs">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label class="block font-bold text-slate-700 mb-1">Student Name *</label>
-                <input id="adm-st-name" type="text" required placeholder="e.g. Aarav Kumar" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200" />
+                <input id="adm-st-name" type="text" required placeholder="e.g. Aarav Kumar" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200" />
               </div>
               <div>
                 <label class="block font-bold text-slate-700 mb-1">Standard / Class *</label>
-                <select id="adm-st-std" required class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 font-bold">
+                <select id="adm-st-std" required class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 font-bold">
                   <option value="Playgroup">Playgroup</option>
                   <option value="Pre-KG">Pre-KG</option>
                   <option value="LKG" selected>LKG</option>
@@ -380,11 +410,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label class="block font-bold text-slate-700 mb-1">Parent Name *</label>
-                <input id="adm-parent-name" type="text" required placeholder="e.g. Mr. Senthil Kumar" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200" />
+                <input id="adm-parent-name" type="text" required placeholder="e.g. Mr. Senthil Kumar" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200" />
               </div>
               <div>
                 <label class="block font-bold text-slate-700 mb-1">Student Details / Phone *</label>
-                <input id="adm-st-details" type="text" required placeholder="e.g. Roll 12 • 9876543210" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200" />
+                <input id="adm-st-details" type="text" required placeholder="e.g. Roll 12 • 9876543210" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200" />
               </div>
             </div>
 
@@ -402,17 +432,16 @@
               </div>
             </div>
 
-            <button type="submit" class="w-full py-3 rounded-2xl bg-[#581C87] hover:bg-purple-900 text-white font-extrabold text-sm">
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#581C87] to-indigo-900 text-white font-extrabold text-sm shadow-md">
               + Save Student & Create Login
             </button>
           </form>
         </div>
 
-        <!-- Registered Students List -->
-        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-2xs space-y-3">
+        <div class="glass-card rounded-[28px] p-5 border border-white space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900">Registered Students & Credentials</h3>
-            <span id="student-count-badge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">0 Students</span>
+            <span id="student-count-badge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">0 Students</span>
           </div>
           <div id="admin-students-list" class="space-y-2.5"></div>
         </div>
@@ -420,10 +449,10 @@
 
       <!-- ==================== CALENDAR / FEES / ALBUMS ==================== -->
       <section id="screen-calendar" class="hidden">
-        <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-2xs space-y-3">
-          <h2 class="text-base font-bold text-slate-900">Academic Calendar • 2026</h2>
-          <div class="flex items-center gap-3 p-3 rounded-2xl bg-blue-50 border border-blue-100">
-            <div class="w-12 h-12 rounded-2xl bg-[#1E3A8A] text-white flex flex-col items-center justify-center shrink-0">
+        <div class="glass-card rounded-[28px] p-5 border border-white space-y-3">
+          <h2 class="text-base font-bold text-[#1E3A8A]">Academic Calendar • 2026</h2>
+          <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100">
+            <div class="w-12 h-12 rounded-2xl bg-[#1E3A8A] text-white flex flex-col items-center justify-center shrink-0 shadow-xs">
               <span class="text-sm font-bold leading-none">25</span>
               <span class="text-[10px]">DEC</span>
             </div>
@@ -436,16 +465,16 @@
       </section>
 
       <section id="screen-fees" class="hidden">
-        <div class="bg-white rounded-3xl p-8 border border-slate-200 text-center space-y-2 shadow-2xs">
-          <div class="w-12 h-12 rounded-2xl bg-blue-50 text-[#1E3A8A] flex items-center justify-center mx-auto text-xl">🧾</div>
+        <div class="glass-card rounded-[28px] p-8 border border-white text-center space-y-2.5">
+          <div class="w-14 h-14 rounded-2xl bg-blue-50 text-[#1E3A8A] flex items-center justify-center mx-auto text-2xl">🧾</div>
           <h2 class="text-base font-bold text-slate-800">Fee Status & Receipts</h2>
           <p class="text-xs text-slate-500">Check the Messages tab for Accounts Team fee reminders and downloadable receipts.</p>
         </div>
       </section>
 
       <section id="screen-albums" class="hidden">
-        <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-2xs space-y-3">
-          <h2 class="text-base font-bold text-slate-900">School Activities & Highlights</h2>
+        <div class="glass-card rounded-[28px] p-5 border border-white space-y-3.5">
+          <h2 class="text-base font-bold text-[#1E3A8A]">School Activities & Highlights</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div class="p-4 rounded-2xl bg-[#EFF6FF] border border-blue-100">
               <p class="font-bold text-[#1E3A8A]">🦋 Cursive Writing & Phonics</p>
@@ -465,54 +494,54 @@
 
     </main>
 
-    <!-- Bottom Navigation Bar -->
-    <nav class="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 px-2 py-2">
-      <div class="max-w-2xl mx-auto grid grid-cols-4 text-[11px] font-semibold text-slate-500">
-        <button id="bnav-home" onclick="navigateTo('home')" class="flex flex-col items-center gap-0.5 text-[#1E3A8A] font-bold">
-          <span>🏠</span><span>Home</span>
+    <!-- Floating Bottom Navigation Bar -->
+    <nav class="fixed bottom-3 inset-x-3 z-30 max-w-2xl mx-auto bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-3xl shadow-xl shadow-slate-900/10 px-2 py-2.5">
+      <div class="grid grid-cols-4 text-[11px] font-semibold text-slate-500">
+        <button id="bnav-home" onclick="navigateTo('home')" class="flex flex-col items-center gap-0.5 text-[#1E3A8A] font-extrabold">
+          <span class="text-base">🏠</span><span>Home</span>
         </button>
         <button id="bnav-diary" onclick="navigateTo('diary')" class="flex flex-col items-center gap-0.5">
-          <span>📓</span><span>Homework</span>
+          <span class="text-base">📓</span><span>Homework</span>
         </button>
         <button id="bnav-messages" onclick="navigateTo('messages')" class="flex flex-col items-center gap-0.5">
-          <span>✉️</span><span>Messages</span>
+          <span class="text-base">✉️</span><span>Messages</span>
         </button>
         <button id="bnav-role" onclick="openPrimaryRoleScreen()" class="flex flex-col items-center gap-0.5">
-          <span id="bnav-role-icon">📅</span><span id="bnav-role-label">Calendar</span>
+          <span id="bnav-role-icon" class="text-base">📅</span><span id="bnav-role-label">Calendar</span>
         </button>
       </div>
     </nav>
   </div>
 
   <!-- ==================== PARENT LEAVE / NOTE MODAL ==================== -->
-  <div id="leave-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-md p-5 shadow-xl space-y-3">
+  <div id="leave-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] w-full max-w-md p-6 shadow-2xl space-y-3.5 pop-animate">
       <h3 class="text-base font-bold text-[#1E3A8A]">Send Leave / Parent Note</h3>
       <form onsubmit="submitParentNote(event)" class="space-y-3 text-xs">
-        <input id="l-student" type="text" required placeholder="Child Name & Standard" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200" />
-        <input id="l-date" type="date" required class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200 font-bold" />
-        <textarea id="l-reason" rows="3" required placeholder="Leave reason or note for teacher..." class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200"></textarea>
-        <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeLeaveModal()" class="w-1/2 py-2.5 rounded-full border border-slate-200 font-bold text-slate-600">Cancel</button>
-          <button type="submit" class="w-1/2 py-2.5 rounded-full bg-[#1E3A8A] text-white font-bold">Send</button>
+        <input id="l-student" type="text" required placeholder="Child Name & Standard" class="w-full px-3.5 py-3 rounded-2xl border-2 border-slate-200" />
+        <input id="l-date" type="date" required class="w-full px-3.5 py-3 rounded-2xl border-2 border-slate-200 font-bold" />
+        <textarea id="l-reason" rows="3" required placeholder="Leave reason or note for teacher..." class="w-full px-3.5 py-3 rounded-2xl border-2 border-slate-200"></textarea>
+        <div class="flex gap-2.5 pt-1">
+          <button type="button" onclick="closeLeaveModal()" class="w-1/2 py-3 rounded-2xl border-2 border-slate-200 font-bold text-slate-600">Cancel</button>
+          <button type="submit" class="w-1/2 py-3 rounded-2xl bg-[#1E3A8A] text-white font-extrabold">Send</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- ==================== CENTER DIALOG BOX (INVALID PASSWORD & QUIT CONFIRM) ==================== -->
-  <div id="center-dialog-modal" class="hidden fixed inset-0 z-[100] bg-slate-900/65 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-xs p-6 shadow-2xl border border-slate-100 text-center space-y-3">
-      <div id="cd-icon" class="w-12 h-12 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl font-bold">
+  <div id="center-dialog-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] w-full max-w-xs p-6 shadow-2xl border border-slate-100 text-center space-y-3.5 pop-animate">
+      <div id="cd-icon" class="w-14 h-14 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl font-bold shadow-xs">
         ⚠️
       </div>
-      <h3 id="cd-title" class="text-base font-bold text-slate-900">Invalid Password</h3>
+      <h3 id="cd-title" class="text-lg font-bold text-slate-900">Invalid Password</h3>
       <p id="cd-message" class="text-xs text-slate-600 leading-relaxed"></p>
       <div class="flex gap-2.5 pt-2">
-        <button id="cd-cancel-btn" type="button" class="hidden w-1/2 py-2.5 rounded-2xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">
+        <button id="cd-cancel-btn" type="button" class="hidden w-1/2 py-3 rounded-2xl border-2 border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">
           Cancel
         </button>
-        <button id="cd-ok-btn" type="button" class="w-full py-2.5 rounded-2xl bg-[#1E3A8A] text-white text-xs font-extrabold shadow-xs">
+        <button id="cd-ok-btn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#1E3A8A] to-[#581C87] text-white text-xs font-extrabold shadow-md">
           OK
         </button>
       </div>
@@ -536,7 +565,26 @@
 
     const TODAY_ISO = new Date().toISOString().split("T")[0];
 
-    // Default Students (Admin can add/update/delete more)
+    function normalizeDate(rawDate) {
+      if (!rawDate) return TODAY_ISO;
+      const str = String(rawDate).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+      if (str.includes("T")) {
+        const d = new Date(str);
+        if (!isNaN(d)) {
+          const yyyy = d.getFullYear();
+          const mm = String(d.getMonth() + 1).padStart(2, "0");
+          const dd = String(d.getDate()).padStart(2, "0");
+          return `${yyyy}-${mm}-${dd}`;
+        }
+      }
+      const parts = str.split(/[\/\-]/);
+      if (parts.length === 3 && parts[2].length === 4) {
+        return `${parts[2]}-${parts[1].padStart(2, "0")}-${parts[0].padStart(2, "0")}`;
+      }
+      return str;
+    }
+
     let studentsList = JSON.parse(localStorage.getItem("ls_students_v2")) || [
       {
         id: "st-1",
@@ -549,8 +597,7 @@
       }
     ];
 
-    // Homework Records (Date-wise)
-    let homeworkList = JSON.parse(localStorage.getItem("ls_homework_v2")) || [
+    let homeworkList = (JSON.parse(localStorage.getItem("ls_homework_v2")) || [
       {
         id: "hw-1",
         date: TODAY_ISO,
@@ -559,9 +606,8 @@
         subject: "English Literacy",
         detail: "Practice writing letters A to F neatly in the four-line notebook."
       }
-    ];
+    ]).map(h => ({ ...h, date: normalizeDate(h.date) }));
 
-    // Messages & Circulars
     let messagesList = JSON.parse(localStorage.getItem("ls_messages_v2")) || [
       {
         id: "m-1",
@@ -584,7 +630,7 @@
     ];
 
     let completedHwIds = JSON.parse(localStorage.getItem("ls_done_v2")) || [];
-    let currentUser = null; // { type: 'parent'|'staff', role: '...', student?: {...} }
+    let currentUser = null;
 
     // ==================== CENTER POPUP DIALOG HELPER ====================
     function showCenterDialog({ title, message, icon = "⚠️", showCancel = false, okText = "OK", onConfirm = null }) {
@@ -624,45 +670,84 @@
       };
     }
 
-    // ==================== BACK BUTTON QUIT CONFIRMATION ====================
+    // ==================== EXIT APP WITHOUT CLEARING SESSION ====================
+    function exitAppOnly() {
+      // Keep localStorage session intact so reopening opens the same logged-in user
+      try {
+        if (window.Android && typeof window.Android.closeApp === "function") {
+          window.Android.closeApp();
+        } else if (window.Android && typeof window.Android.exitApp === "function") {
+          window.Android.exitApp();
+        } else if (navigator.app && typeof navigator.app.exitApp === "function") {
+          navigator.app.exitApp();
+        } else if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.closeApp) {
+          window.webkit.messageHandlers.closeApp.postMessage("quit");
+        } else {
+          window.open("", "_self");
+          window.close();
+        }
+      } catch (e) {}
+    }
+
     function setupBackButtonQuitConfirm() {
       history.pushState({ appGuard: true }, "", location.href);
 
       window.addEventListener("popstate", () => {
         history.pushState({ appGuard: true }, "", location.href);
         showCenterDialog({
-          title: "Quit App?",
-          message: "Do you want to exit Little Steps Pre School app? Click OK to quit.",
+          title: "Quit Application?",
+          message: "Do you want to quit Little Steps Pre School? Click OK to exit.",
           icon: "🚪",
           showCancel: true,
           okText: "OK",
-          onConfirm: () => {
-            if (window.Android && typeof window.Android.closeApp === "function") {
-              window.Android.closeApp();
-            } else if (navigator.app && typeof navigator.app.exitApp === "function") {
-              navigator.app.exitApp();
-            } else {
-              window.close();
-              history.go(-2);
-            }
-          }
+          onConfirm: exitAppOnly
         });
       });
     }
 
-    // ==================== LOGIN & PERSISTENT SESSION LOGIC ====================
+    // ==================== LOGIN & ISOLATED USER SESSION LOGIC ====================
+    function resetLoginAndDashboardUI() {
+      // Clear all login form inputs so the next person sees a completely blank form
+      document.getElementById("parent-login-form").reset();
+      document.getElementById("staff-login-form").reset();
+      document.getElementById("p-login-id").value = "";
+      document.getElementById("p-login-pass").value = "";
+      document.getElementById("s-login-pass").value = "";
+
+      // Clear previous user's dashboard text & containers
+      document.getElementById("user-session-badge").textContent = "";
+      document.getElementById("role-pill").textContent = "";
+      document.getElementById("welcome-heading").textContent = "";
+      document.getElementById("welcome-sub").textContent = "";
+      document.getElementById("role-primary-cta").innerHTML = "";
+      document.getElementById("l-student").value = "";
+      document.getElementById("home-homework-preview").innerHTML = "";
+      document.getElementById("home-messages-preview").innerHTML = "";
+      document.getElementById("diary-content").innerHTML = "";
+      document.getElementById("full-messages-list").innerHTML = "";
+
+      // Hide all role-specific buttons/screens
+      document.getElementById("qa-admin-btn").classList.add("hidden");
+      document.getElementById("qa-teacher-btn").classList.add("hidden");
+      document.getElementById("qa-office-btn").classList.add("hidden");
+      SCREENS.forEach(s => {
+        const el = document.getElementById("screen-" + s);
+        if (el) el.classList.add("hidden");
+      });
+    }
+
     function switchLoginTab(tab) {
       const isParent = tab === "parent";
       document.getElementById("parent-login-form").classList.toggle("hidden", !isParent);
       document.getElementById("staff-login-form").classList.toggle("hidden", isParent);
 
       document.getElementById("tab-parent-btn").className = isParent
-        ? "py-2.5 rounded-xl bg-[#1E3A8A] text-white shadow-xs transition"
-        : "py-2.5 rounded-xl text-slate-600 transition";
+        ? "py-3 rounded-xl bg-gradient-to-r from-[#1E3A8A] to-[#312E81] text-white shadow-md transition-all"
+        : "py-3 rounded-xl text-slate-600 hover:text-slate-900 transition-all";
 
       document.getElementById("tab-staff-btn").className = !isParent
-        ? "py-2.5 rounded-xl bg-[#1E3A8A] text-white shadow-xs transition"
-        : "py-2.5 rounded-xl text-slate-600 transition";
+        ? "py-3 rounded-xl bg-gradient-to-r from-[#1E3A8A] to-[#312E81] text-white shadow-md transition-all"
+        : "py-3 rounded-xl text-slate-600 hover:text-slate-900 transition-all";
     }
 
     async function handleParentLogin(e) {
@@ -671,28 +756,31 @@
       const pwd = document.getElementById("p-login-pass").value.trim();
 
       let student = studentsList.find(
-        s => s.loginId.toLowerCase() === uid && s.password === pwd
+        s => String(s.loginId).trim().toLowerCase() === uid && String(s.password).trim() === pwd
       );
 
-      // If not found locally, pull latest students from Google Sheets and retry
       if (!student && SCRIPT_URL) {
         await syncFromCloud(true);
         student = studentsList.find(
-          s => s.loginId.toLowerCase() === uid && s.password === pwd
+          s => String(s.loginId).trim().toLowerCase() === uid && String(s.password).trim() === pwd
         );
       }
 
       if (!student) {
         showCenterDialog({
           title: "Invalid Password",
-          message: "Invalid Student Login ID or Password. Please contact School Admin.",
+          message: "Invalid Student Login ID or Password. Please check and try again.",
           icon: "🔒",
           showCancel: false
         });
         return;
       }
 
-      currentUser = { type: "parent", role: "PARENT", student };
+      // Wipe previous session completely before establishing new user session
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      resetLoginAndDashboardUI();
+
+      currentUser = { type: "parent", role: "PARENT", student: { ...student } };
       localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentUser));
       enterApp();
     }
@@ -712,27 +800,25 @@
         return;
       }
 
+      // Wipe previous session completely before establishing new role session
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      resetLoginAndDashboardUI();
+
       currentUser = { type: "staff", role };
       localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentUser));
       enterApp();
     }
 
     function enterApp() {
+      resetLoginAndDashboardUI();
       document.getElementById("auth-screen").classList.add("hidden");
       document.getElementById("app-shell").classList.remove("hidden");
 
-      // Set default dates
       document.getElementById("diary-date-picker").value = TODAY_ISO;
       document.getElementById("t-hw-date").value = TODAY_ISO;
       document.getElementById("l-date").value = TODAY_ISO;
 
-      // Reset role-specific quick buttons
-      document.getElementById("qa-admin-btn").classList.add("hidden");
-      document.getElementById("qa-teacher-btn").classList.add("hidden");
-      document.getElementById("qa-office-btn").classList.add("hidden");
-
       const ctaBox = document.getElementById("role-primary-cta");
-      ctaBox.innerHTML = "";
 
       if (currentUser.type === "parent") {
         const st = currentUser.student;
@@ -744,7 +830,7 @@
 
         document.getElementById("bnav-role-icon").textContent = "📅";
         document.getElementById("bnav-role-label").textContent = "Calendar";
-        ctaBox.innerHTML = `<button onclick="navigateTo('diary')" class="px-3.5 py-2 rounded-2xl bg-[#FACC15] text-[#1E3A8A] text-xs font-extrabold">Today's HW</button>`;
+        ctaBox.innerHTML = `<button onclick="openLatestHomework()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#FACC15] to-amber-300 text-[#1E3A8A] text-xs font-extrabold shadow-sm">Today's HW</button>`;
       } else {
         const r = currentUser.role;
         document.getElementById("user-session-badge").textContent = `Logged in as: ${r.toUpperCase()}`;
@@ -756,12 +842,12 @@
           document.getElementById("qa-admin-btn").classList.remove("hidden");
           document.getElementById("bnav-role-icon").textContent = "👨‍🎓";
           document.getElementById("bnav-role-label").textContent = "Students";
-          ctaBox.innerHTML = `<button onclick="navigateTo('admin')" class="px-3.5 py-2 rounded-2xl bg-[#581C87] text-white text-xs font-extrabold">+ Add Student</button>`;
+          ctaBox.innerHTML = `<button onclick="navigateTo('admin')" class="px-4 py-2.5 rounded-2xl bg-[#581C87] text-white text-xs font-extrabold shadow-sm">+ Add Student</button>`;
         } else if (r === "teacher") {
           document.getElementById("qa-teacher-btn").classList.remove("hidden");
           document.getElementById("bnav-role-icon").textContent = "✍️";
           document.getElementById("bnav-role-label").textContent = "Post HW";
-          ctaBox.innerHTML = `<button onclick="navigateTo('teacher_panel')" class="px-3.5 py-2 rounded-2xl bg-[#FACC15] text-[#1E3A8A] text-xs font-extrabold">+ Post HW</button>`;
+          ctaBox.innerHTML = `<button onclick="navigateTo('teacher_panel')" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#FACC15] to-amber-300 text-[#1E3A8A] text-xs font-extrabold shadow-sm">+ Post HW</button>`;
         } else {
           document.getElementById("qa-office-btn").classList.remove("hidden");
           document.getElementById("office-role-tag").textContent = r;
@@ -770,7 +856,7 @@
             : "📢 Post Center Head Circular";
           document.getElementById("bnav-role-icon").textContent = "📢";
           document.getElementById("bnav-role-label").textContent = "Post Notice";
-          ctaBox.innerHTML = `<button onclick="navigateTo('office_panel')" class="px-3.5 py-2 rounded-2xl bg-[#1E3A8A] text-white text-xs font-extrabold">+ Notice</button>`;
+          ctaBox.innerHTML = `<button onclick="navigateTo('office_panel')" class="px-4 py-2.5 rounded-2xl bg-[#1E3A8A] text-white text-xs font-extrabold shadow-sm">+ Notice</button>`;
         }
       }
 
@@ -779,11 +865,22 @@
       syncFromCloud(true);
     }
 
+    function confirmLogout() {
+      showCenterDialog({
+        title: "Logout",
+        message: "Are you sure you want to logout from Little Steps Connect?",
+        icon: "👋",
+        showCancel: true,
+        okText: "Logout",
+        onConfirm: logoutUser
+      });
+    }
+
     function logoutUser() {
       currentUser = null;
       localStorage.removeItem(SESSION_STORAGE_KEY);
-      document.getElementById("p-login-pass").value = "";
-      document.getElementById("s-login-pass").value = "";
+      resetLoginAndDashboardUI();
+      switchLoginTab("parent");
       document.getElementById("app-shell").classList.add("hidden");
       document.getElementById("auth-screen").classList.remove("hidden");
     }
@@ -800,13 +897,31 @@
 
       ["home", "diary", "messages"].forEach(tab => {
         const btn = document.getElementById("bnav-" + tab);
-        if (btn) btn.className = `flex flex-col items-center gap-0.5 ${tab === name ? "text-[#1E3A8A] font-bold" : "text-slate-500"}`;
+        if (btn) btn.className = `flex flex-col items-center gap-0.5 ${tab === name ? "text-[#1E3A8A] font-extrabold" : "text-slate-500"}`;
       });
 
-      if (name === "diary") renderDiaryByDate(document.getElementById("diary-date-picker").value || TODAY_ISO);
+      if (name === "diary") {
+        const pickerVal = document.getElementById("diary-date-picker").value;
+        renderDiaryByDate(pickerVal || TODAY_ISO);
+      }
       if (name === "messages") renderMessagesViews();
       if (name === "admin") renderStudentsList();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openLatestHomework() {
+      const visible = filterByStudentClass(homeworkList);
+      const targetDate = visible.length ? normalizeDate(visible[0].date) : TODAY_ISO;
+      document.getElementById("diary-date-picker").value = targetDate;
+      navigateTo("diary");
+      renderDiaryByDate(targetDate);
+    }
+
+    function openHomeworkForDate(rawDate) {
+      const cleanDate = normalizeDate(rawDate);
+      document.getElementById("diary-date-picker").value = cleanDate;
+      navigateTo("diary");
+      renderDiaryByDate(cleanDate);
     }
 
     function openPrimaryRoleScreen() {
@@ -830,8 +945,12 @@
       e.preventDefault();
       const loginId = document.getElementById("adm-login-id").value.trim();
 
-      if (studentsList.some(s => s.loginId.toLowerCase() === loginId.toLowerCase())) {
-        alert("This Student Login ID already exists! Use a unique ID.");
+      if (studentsList.some(s => String(s.loginId).toLowerCase() === loginId.toLowerCase())) {
+        showCenterDialog({
+          title: "Duplicate ID",
+          message: "This Student Login ID already exists! Please use a unique ID.",
+          icon: "⚠️"
+        });
         return;
       }
 
@@ -851,7 +970,11 @@
 
       e.target.reset();
       renderStudentsList();
-      alert(`Student "${newStudent.name}" added & saved to Spreadsheet! Login ID: ${newStudent.loginId}`);
+      showCenterDialog({
+        title: "Student Saved",
+        message: `Student "${newStudent.name}" added! Login ID: ${newStudent.loginId}`,
+        icon: "✅"
+      });
     }
 
     function updateStudentPassword(id) {
@@ -894,9 +1017,10 @@
     // ==================== TEACHER: POST HOMEWORK ====================
     async function saveTeacherHomework(e) {
       e.preventDefault();
+      const cleanDate = normalizeDate(document.getElementById("t-hw-date").value);
       const hw = {
         id: "hw-" + Date.now(),
-        date: document.getElementById("t-hw-date").value,
+        date: cleanDate,
         standard: document.getElementById("t-hw-std").value,
         classWork: document.getElementById("t-cw-note").value.trim(),
         subject: document.getElementById("t-hw-sub").value.trim(),
@@ -908,11 +1032,14 @@
       await pushToSheet({ action: "add_homework", ...hw });
 
       e.target.reset();
-      document.getElementById("t-hw-date").value = hw.date;
-      document.getElementById("diary-date-picker").value = hw.date;
+      document.getElementById("t-hw-date").value = cleanDate;
       refreshAllViews();
-      alert("Homework saved to Spreadsheet! Parents can now view it under " + hw.date);
-      navigateTo("diary");
+      showCenterDialog({
+        title: "Homework Published",
+        message: `Homework saved for ${cleanDate}. Parents can now view it immediately.`,
+        icon: "📚",
+        onConfirm: () => openHomeworkForDate(cleanDate)
+      });
     }
 
     // ==================== MESSAGES (TEACHER / CENTER HEAD / ACCOUNTS / PARENT) ====================
@@ -976,51 +1103,73 @@
     // ==================== FILTERING FOR PARENT STANDARD ====================
     function filterByStudentClass(items) {
       if (!currentUser || currentUser.type === "staff") return items;
-      const stClass = currentUser.student.standard;
-      return items.filter(item => !item.standard || item.standard === "ALL" || item.standard === stClass);
+      const stClass = String(currentUser.student.standard || "").trim().toLowerCase();
+      return items.filter(item => {
+        const itemStd = String(item.standard || "ALL").trim().toLowerCase();
+        return !itemStd || itemStd === "all" || itemStd === stClass;
+      });
     }
 
-    function renderDiaryByDate(selectedDate) {
-      const box = document.getElementById("diary-content");
-      const visible = filterByStudentClass(homeworkList).filter(h => h.date === selectedDate);
-
-      if (!visible.length) {
-        box.innerHTML = `
-          <div class="py-12 text-center space-y-1">
-            <p class="text-sm font-bold text-slate-700">No homework posted for ${selectedDate}</p>
-            <p class="text-xs text-slate-400">Try selecting another date from the calendar above.</p>
-          </div>`;
-        return;
-      }
-
-      box.innerHTML = visible.map(hw => {
-        const done = completedHwIds.includes(hw.id);
-        const waText = encodeURIComponent(`*Little Steps Pre School Homework (${hw.date})*\nClass: ${hw.standard}\nSubject: ${hw.subject}\n${hw.detail}`);
+    function renderHomeworkCards(items) {
+      return items.map((hw, idx) => {
+        const hwKey = hw.id || `${hw.date}-${hw.subject}-${idx}`;
+        const done = completedHwIds.includes(hwKey);
+        const waText = encodeURIComponent(`*Little Steps Pre School Homework (${normalizeDate(hw.date)})*\nClass: ${hw.standard}\nSubject: ${hw.subject}\n${hw.detail}`);
         return `
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="p-4 rounded-3xl bg-gradient-to-br from-slate-50 to-blue-50/40 border border-slate-200/90 space-y-3 shadow-2xs">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-[#1E3A8A] text-white text-[10px] font-bold">${hw.standard}</span>
-              <span class="text-[11px] font-bold text-slate-500">${hw.date}</span>
+              <span class="px-3 py-1 rounded-full bg-[#1E3A8A] text-white text-[10px] font-extrabold tracking-wide uppercase">${hw.standard || "ALL"}</span>
+              <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-slate-600">📅 ${normalizeDate(hw.date)}</span>
             </div>
-            <div class="p-2.5 rounded-xl bg-blue-50/80 border border-blue-100 text-xs">
-              <p class="font-bold text-[#1E3A8A]">Classwork:</p>
-              <p class="text-slate-700 mt-0.5">${hw.classWork}</p>
+            <div class="p-3 rounded-2xl bg-blue-50 border border-blue-100 text-xs">
+              <p class="font-extrabold text-[#1E3A8A]">🏫 Classwork:</p>
+              <p class="text-slate-700 mt-1 leading-relaxed">${hw.classWork || "Regular classroom activities"}</p>
             </div>
-            <div class="text-xs">
-              <p class="font-bold text-slate-900">📚 ${hw.subject}</p>
-              <p class="text-slate-700 mt-1 leading-relaxed">${hw.detail}</p>
+            <div class="text-xs bg-white p-3.5 rounded-2xl border border-slate-100">
+              <p class="font-extrabold text-slate-900 text-sm">📚 ${hw.subject || "Homework"}</p>
+              <p class="text-slate-700 mt-1.5 leading-relaxed">${hw.detail || ""}</p>
             </div>
-            <div class="flex items-center gap-2 pt-1">
-              <button onclick="toggleHwDone('${hw.id}')" class="px-3.5 py-1.5 rounded-full text-[11px] font-extrabold ${done ? "bg-emerald-600 text-white" : "bg-[#FACC15] text-[#1E3A8A]"}">
+            <div class="flex items-center gap-2 pt-0.5">
+              <button onclick="toggleHwDone('${hwKey}')" class="px-4 py-2 rounded-2xl text-[11px] font-extrabold shadow-2xs transition ${done ? "bg-emerald-600 text-white" : "bg-[#FACC15] text-[#1E3A8A]"}">
                 ${done ? "✓ Completed" : "Mark Done"}
               </button>
-              <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
+              <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" class="px-4 py-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold">
                 Share WhatsApp
               </a>
             </div>
           </div>
         `;
       }).join("");
+    }
+
+    function renderDiaryByDate(selectedDate) {
+      const box = document.getElementById("diary-content");
+      const target = normalizeDate(selectedDate);
+      const allForStudent = filterByStudentClass(homeworkList);
+      const visible = allForStudent.filter(h => normalizeDate(h.date) === target);
+
+      if (!visible.length) {
+        box.innerHTML = `
+          <div class="py-10 px-4 text-center space-y-3 bg-slate-50/70 rounded-3xl border border-dashed border-slate-200">
+            <div class="text-3xl">📭</div>
+            <p class="text-sm font-bold text-slate-700">No homework posted for ${target}</p>
+            <p class="text-xs text-slate-500">Tap below to view all posted homework entries.</p>
+            ${allForStudent.length ? `<button onclick="renderAllHomework()" class="px-4 py-2 rounded-2xl bg-[#1E3A8A] text-white text-xs font-extrabold">Show All ${allForStudent.length} Homework Entries</button>` : ""}
+          </div>`;
+        return;
+      }
+
+      box.innerHTML = renderHomeworkCards(visible);
+    }
+
+    function renderAllHomework() {
+      const box = document.getElementById("diary-content");
+      const allForStudent = filterByStudentClass(homeworkList);
+      if (!allForStudent.length) {
+        box.innerHTML = `<p class="text-center py-8 text-xs text-slate-500">No homework posted yet.</p>`;
+        return;
+      }
+      box.innerHTML = renderHomeworkCards(allForStudent);
     }
 
     function toggleHwDone(id) {
@@ -1034,44 +1183,48 @@
 
     function renderHomeHomeworkPreview() {
       const box = document.getElementById("home-homework-preview");
-      const list = filterByStudentClass(homeworkList).slice(0, 2);
+      const list = filterByStudentClass(homeworkList).slice(0, 3);
       if (!list.length) {
-        box.innerHTML = `<p class="text-xs text-slate-500">No homework entries yet.</p>`;
+        box.innerHTML = `<p class="text-xs text-slate-500 py-2">No homework entries yet.</p>`;
         return;
       }
-      box.innerHTML = list.map(hw => `
-        <div onclick="document.getElementById('diary-date-picker').value='${hw.date}';navigateTo('diary')" class="cursor-pointer p-3 rounded-2xl bg-amber-50/70 border border-amber-200/80 mb-2">
-          <div class="flex justify-between text-[11px] font-bold text-[#1E3A8A]">
-            <span>${hw.subject} (${hw.standard})</span>
-            <span>${hw.date}</span>
+      box.innerHTML = list.map(hw => {
+        const cleanDate = normalizeDate(hw.date);
+        return `
+          <div onclick="openHomeworkForDate('${cleanDate}')" class="cursor-pointer p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 to-yellow-50/70 border border-amber-200/80 hover:border-amber-400 active:scale-[0.99] transition">
+            <div class="flex items-center justify-between text-[11px] font-extrabold text-[#1E3A8A]">
+              <span>📚 ${hw.subject} (${hw.standard})</span>
+              <span class="px-2 py-0.5 rounded-full bg-white text-slate-700">${cleanDate}</span>
+            </div>
+            <p class="text-xs text-slate-700 mt-1.5 line-clamp-2 font-medium">${hw.detail}</p>
+            <p class="text-[10px] font-extrabold text-[#581C87] mt-1.5">Tap to open full homework →</p>
           </div>
-          <p class="text-xs text-slate-700 mt-1 line-clamp-2">${hw.detail}</p>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function renderMessagesViews() {
       const visible = filterByStudentClass(messagesList);
       document.getElementById("home-messages-preview").innerHTML = visible.slice(0, 3).map(m => `
-        <div onclick="navigateTo('messages')" class="cursor-pointer py-2.5 flex items-start justify-between gap-2">
+        <div onclick="navigateTo('messages')" class="cursor-pointer py-3 flex items-start justify-between gap-2.5 hover:bg-slate-50/60 rounded-xl px-1 transition">
           <div class="min-w-0">
-            <span class="inline-block px-2 py-0.5 rounded-full bg-blue-50 text-[#1E3A8A] text-[10px] font-bold">${m.sender}</span>
-            <p class="text-xs font-bold text-slate-800 mt-0.5 truncate">${m.title}</p>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1E3A8A] text-[10px] font-extrabold">${m.sender}</span>
+            <p class="text-xs font-bold text-slate-800 mt-1 truncate">${m.title}</p>
             <p class="text-[11px] text-slate-500 truncate">${m.body}</p>
           </div>
-          <span class="text-[10px] text-slate-400 shrink-0">${m.date}</span>
+          <span class="text-[10px] font-semibold text-slate-400 shrink-0">${normalizeDate(m.date)}</span>
         </div>
       `).join("");
 
       document.getElementById("full-messages-list").innerHTML = visible.map(m => `
-        <div class="py-3 space-y-1">
+        <div class="py-3.5 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[#1E3A8A] text-[10px] font-bold">${m.sender} • ${m.standard}</span>
-            <span class="text-[11px] text-slate-400">${m.date}</span>
+            <span class="px-3 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[#1E3A8A] text-[10px] font-extrabold">${m.sender} • ${m.standard}</span>
+            <span class="text-[11px] font-semibold text-slate-400">${normalizeDate(m.date)}</span>
           </div>
           <p class="text-xs font-bold text-slate-900">${m.title}</p>
           <p class="text-xs text-slate-600 leading-relaxed">${m.body}</p>
-          ${m.link ? `<a href="${m.link}" target="_blank" rel="noopener" class="inline-block text-[11px] font-bold text-[#1E3A8A] underline">Open Attachment</a>` : ""}
+          ${m.link ? `<a href="${m.link}" target="_blank" rel="noopener" class="inline-block text-[11px] font-extrabold text-[#1E3A8A] underline">Open Attachment</a>` : ""}
         </div>
       `).join("");
     }
@@ -1110,36 +1263,62 @@
           localStorage.setItem("ls_students_v2", JSON.stringify(studentsList));
         }
         if (Array.isArray(data.homework) && data.homework.length) {
-          homeworkList = data.homework;
+          homeworkList = data.homework.map((h, i) => ({
+            ...h,
+            id: h.id || `sheet-hw-${i}-${normalizeDate(h.date)}`,
+            date: normalizeDate(h.date)
+          }));
           localStorage.setItem("ls_homework_v2", JSON.stringify(homeworkList));
         }
         if (Array.isArray(data.messages) && data.messages.length) {
-          messagesList = data.messages;
+          messagesList = data.messages.map((m, i) => ({
+            ...m,
+            id: m.id || `sheet-msg-${i}`,
+            date: normalizeDate(m.date)
+          }));
           localStorage.setItem("ls_messages_v2", JSON.stringify(messagesList));
         }
         refreshAllViews();
-        if (!silent) alert("Synced with Google Spreadsheet!");
+        if (!document.getElementById("screen-diary").classList.contains("hidden")) {
+          renderDiaryByDate(document.getElementById("diary-date-picker").value || TODAY_ISO);
+        }
+        if (!silent) {
+          showCenterDialog({
+            title: "Synced!",
+            message: "Latest homework & student data updated from Google Spreadsheet.",
+            icon: "✅"
+          });
+        }
       } catch (err) {
-        if (!silent) alert("Sync check failed. Using saved local data.");
+        if (!silent) {
+          showCenterDialog({
+            title: "Offline Mode",
+            message: "Could not reach server. Showing locally saved data.",
+            icon: "📡"
+          });
+        }
       }
     }
 
     // ==================== INITIALIZE APP ON LOAD ====================
     setupBackButtonQuitConfirm();
 
-    // Auto-restore logged-in session if user hasn't logged out
     const savedSession = localStorage.getItem(SESSION_STORAGE_KEY);
     if (savedSession) {
       try {
         currentUser = JSON.parse(savedSession);
-        if (currentUser) {
+        if (currentUser && (currentUser.type === "parent" || currentUser.type === "staff")) {
           enterApp();
+        } else {
+          logoutUser();
+          syncFromCloud(true);
         }
       } catch (e) {
-        localStorage.removeItem(SESSION_STORAGE_KEY);
+        logoutUser();
         syncFromCloud(true);
       }
     } else {
+      resetLoginAndDashboardUI();
       syncFromCloud(true);
     }
   </script>
