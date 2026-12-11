@@ -673,10 +673,10 @@
 
     // ==================== EXIT APP WITHOUT CLEARING SESSION ====================
     function exitAppOnly() {
-      // Disable the back-button trap so Android WebView can actually close/exit
       isQuittingApp = true;
+      window.removeEventListener("popstate", handleHardwareBack);
 
-      // Try native Android / Cordova / WebView exit bridges first
+      // 1. Trigger native Android / Cordova / WebView / AppInventor exit bridges
       try {
         if (window.Android && typeof window.Android.closeApp === "function") {
           window.Android.closeApp();
@@ -685,6 +685,9 @@
         if (window.Android && typeof window.Android.exitApp === "function") {
           window.Android.exitApp();
           return;
+        }
+        if (window.AppInventor && typeof window.AppInventor.setWebViewString === "function") {
+          window.AppInventor.setWebViewString("exit");
         }
         if (navigator.app && typeof navigator.app.exitApp === "function") {
           navigator.app.exitApp();
@@ -696,45 +699,65 @@
         }
       } catch (e) {}
 
-      // Step back past the guard history entry so Android WebView exits cleanly
-      if (window.history.length > 1) {
-        window.history.go(-1);
-        setTimeout(() => {
-          try {
-            window.open("", "_self");
-            window.close();
-          } catch (e) {}
-        }, 120);
-      } else {
+      // 2. Unwind all pushed guard states so Android WebView hits the root exit
+      const stepsBack = Math.max(1, window.history.length - 1);
+      window.history.go(-stepsBack);
+
+      // 3. Fallback window close & blank-exit state for strict WebView wrappers
+      setTimeout(() => {
         try {
-          window.open("", "_self");
+          window.open("", "_self", "");
           window.close();
         } catch (e) {}
+        document.body.innerHTML = `
+          <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#172554;color:#fff;font-family:sans-serif;text-align:center;padding:24px;">
+            <div style="font-size:42px;margin-bottom:12px;">👋</div>
+            <h2 style="font-size:20px;font-weight:700;margin-bottom:6px;">Little Steps Pre School</h2>
+            <p style="font-size:13px;color:#cbd5e1;margin-bottom:20px;">Session saved. Press your phone's Back or Home button to close.</p>
+            <button onclick="location.reload()" style="padding:10px 22px;border-radius:14px;background:#FACC15;color:#1E3A8A;font-weight:800;font-size:13px;border:none;">Reopen App</button>
+          </div>
+        `;
+      }, 150);
+    }
+
+    function handleHardwareBack() {
+      if (isQuittingApp) return;
+
+      // If any modal is open, close it first instead of quitting
+      const leaveModal = document.getElementById("leave-modal");
+      if (leaveModal && !leaveModal.classList.contains("hidden")) {
+        leaveModal.classList.add("hidden");
+        window.history.pushState({ appGuard: true }, "", window.location.href);
+        return;
       }
+
+      // If on an inner screen inside the app, go back to Home screen first
+      const homeScreen = document.getElementById("screen-home");
+      const appShell = document.getElementById("app-shell");
+      if (appShell && !appShell.classList.contains("hidden") && homeScreen && homeScreen.classList.contains("hidden")) {
+        navigateTo("home");
+        window.history.pushState({ appGuard: true }, "", window.location.href);
+        return;
+      }
+
+      // Re-arm guard state and show Quit confirmation dialog
+      window.history.pushState({ appGuard: true }, "", window.location.href);
+      showCenterDialog({
+        title: "Quit Application?",
+        message: "Do you want to quit Little Steps Pre School? Click OK to exit.",
+        icon: "🚪",
+        showCancel: true,
+        okText: "OK",
+        onConfirm: exitAppOnly
+      });
     }
 
     function setupBackButtonQuitConfirm() {
-      // Only push guard state once so history stack never grows endlessly
       if (!window.history.state || !window.history.state.appGuard) {
         window.history.pushState({ appGuard: true }, "", window.location.href);
       }
-
-      window.addEventListener("popstate", () => {
-        // If user already clicked OK to quit, let the browser/WebView exit naturally
-        if (isQuittingApp) return;
-
-        // Re-arm the guard state so pressing Back stays on the app until OK is clicked
-        window.history.pushState({ appGuard: true }, "", window.location.href);
-
-        showCenterDialog({
-          title: "Quit Application?",
-          message: "Do you want to quit Little Steps Pre School? Click OK to exit.",
-          icon: "🚪",
-          showCancel: true,
-          okText: "OK",
-          onConfirm: exitAppOnly
-        });
-      });
+      window.removeEventListener("popstate", handleHardwareBack);
+      window.addEventListener("popstate", handleHardwareBack);
     }
 
     // ==================== LOGIN & ISOLATED USER SESSION LOGIC ====================
